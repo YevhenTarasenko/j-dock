@@ -1,0 +1,39 @@
+{
+    "manifest_version": 3,
+    "name": "J-Dock",
+    "version": "1.0.0",
+    "description": "J-Dock: QA engineer toolkit — instant Jira context capture, prompt templates, and quick redirects",
+
+    "permissions": ["storage", "tabs", "scripting", "clipboardWrite"],
+
+    "host_permissions": ["*://*/*"],
+
+    "background": {
+        "service_worker": "background/service-worker.js",
+        "type": "module"
+    },
+
+    "content_scripts": [
+        {
+            "matches": ["*://*/*"],
+            "js": ["content/widget.js"],
+            "css": ["content/widget.css"],
+            "run_at": "document_idle",
+            "all_frames": true,
+            "match_about_blank": true,
+            "match_origin_as_fallback": true
+        }
+    ],
+
+    "options_ui": {
+        "page": "options/index.html",
+        "open_in_tab": true
+    },
+
+    "action": {
+        "default_title": "J-Dock",
+        "default_icon": { "128": "icons/icon128.png" }
+    },
+
+    "icons": { "128": "icons/icon128.png" }
+}
