@@ -25,6 +25,9 @@
         <li class="nav-item" data-section="variables">
           <span class="nav-icon">🔧</span> Variables
         </li>
+        <li class="nav-item" data-section="autofill">
+          <span class="nav-icon">🔒</span> Auto-Fill Rules
+        </li>
         <li class="nav-item" data-section="widget">
           <span class="nav-icon">🎨</span> Widget
         </li>
@@ -42,64 +45,119 @@
         <div class="section-header">
           <div>
             <h2 class="section-title">Prompt Templates</h2>
-            <p class="section-desc">Create and manage your AI prompt templates. Drag to reorder — order affects widget display and hotkey priority.</p>
+            <p class="section-desc">Create and manage your AI prompt templates. Drag rows to change their order.</p>
           </div>
           <button class="btn btn-primary" id="btn-add-template">+ Add Template</button>
         </div>
 
-        <div class="card" id="templates-list">
-          <!-- Rendered by JS -->
-        </div>
+        <div class="tab-layout">
+          <div class="tab-layout-main">
+            <div class="card" id="templates-list">
+              <!-- Rendered by JS -->
+            </div>
 
-        <!-- Inline editor -->
-        <div class="card editor-card hidden" id="template-editor">
-          <div class="editor-header">
-            <h3 id="editor-title">New Template</h3>
-            <button class="btn-icon" id="btn-editor-close" title="Close">✕</button>
+            <!-- Inline editor -->
+            <div class="card editor-card hidden" id="template-editor">
+              <div class="editor-header">
+                <h3 id="editor-title">New Template</h3>
+                <button class="btn-icon" id="btn-editor-close" title="Close">✕</button>
+              </div>
+              <div class="editor-body">
+                <div class="editor-row">
+                  <div class="field-group field-icon-group">
+                    <label class="field-label">Icon</label>
+                    <button class="icon-picker-btn" id="tpl-icon-btn" title="Click to set a custom icon (emoji or search icons)">📋</button>
+                    <input type="hidden" id="tpl-icon-val" value="📋" />
+                  </div>
+                  <div class="field-group" style="flex:1">
+                    <label class="field-label">Template name</label>
+                    <input type="text" class="field-input" id="tpl-name" placeholder="e.g. Checklist" />
+                  </div>
+                </div>
+                <div class="field-group">
+                  <label class="field-label">Prompt text</label>
+                  <div class="format-toolbar">
+                    <button type="button" class="fmt-btn" id="fmt-bold" title="Bold — **text**"><b>B</b></button>
+                    <button type="button" class="fmt-btn" id="fmt-italic" title="Italic — _text_"><i>I</i></button>
+                    <button type="button" class="fmt-btn" id="fmt-underline" title="Underline — __text__"><u>U</u></button>
+                    <span class="fmt-hint">This formatting only shows up in Jira and similar editors</span>
+                  </div>
+                  <textarea class="field-textarea" id="tpl-prompt" rows="6" placeholder="Write your prompt here. Use variables below to insert dynamic content."></textarea>
+                  <div class="variables-bar" id="variables-bar">
+                    <!-- Filled by JS -->
+                  </div>
+                  <p class="field-hint">Click a variable to add it to your prompt.</p>
+                </div>
+                <div class="editor-row">
+                  <div class="field-group" style="flex:1">
+                    <label class="field-label">Hotkey</label>
+                    <input type="text" class="field-input field-mono" id="tpl-hotkey"
+                           placeholder="Click and press keys…" readonly />
+                    <p class="field-hint" id="hotkey-hint"></p>
+                  </div>
+                  <div class="field-group field-toggle-group">
+                    <label class="field-label">Show in widget</label>
+                    <label class="toggle-wrap">
+                      <input type="checkbox" id="tpl-show" checked />
+                      <span class="toggle"></span>
+                    </label>
+                    <p class="field-hint">Off hides the button and disables the hotkey too.</p>
+                  </div>
+                </div>
+              </div>
+              <div class="editor-footer">
+                <button class="btn btn-danger" id="btn-tpl-delete">🗑 Delete</button>
+                <div class="editor-footer-right">
+                  <button class="btn btn-ghost" id="btn-tpl-cancel">Cancel</button>
+                  <button class="btn btn-primary" id="btn-tpl-save">Save Template</button>
+                </div>
+              </div>
+            </div>
           </div>
-          <div class="editor-body">
-            <div class="editor-row">
-              <div class="field-group field-icon-group">
-                <label class="field-label">Icon</label>
-                <button class="icon-picker-btn" id="tpl-icon-btn">📋</button>
-                <input type="hidden" id="tpl-icon-val" value="📋" />
-              </div>
-              <div class="field-group" style="flex:1">
-                <label class="field-label">Template name</label>
-                <input type="text" class="field-input" id="tpl-name" placeholder="e.g. Checklist" />
-              </div>
+
+          <aside class="tab-info-panel">
+            <h3 class="tab-info-title">ℹ️ How Templates work</h3>
+            <p class="tab-info-text">
+              A template is ready-made text you reuse often. Click it in
+              the widget (or press its hotkey) to insert it into any text
+              field — a Jira comment, the task description, an AI chat,
+              anywhere you can type.
+            </p>
+
+            <p class="tab-info-label">Example: AI prompt</p>
+            <div class="tab-info-example">
+              Name: "Bug Report"<br />
+              Text: "Write a bug report for {{jira_title}}"<br />
+              → Inserts the text with the real task title.
             </div>
-            <div class="field-group">
-              <label class="field-label">Prompt text</label>
-              <textarea class="field-textarea" id="tpl-prompt" rows="6" placeholder="Write your prompt here. Use variables below to insert dynamic content."></textarea>
-              <div class="variables-bar" id="variables-bar">
-                <!-- Filled by JS -->
-              </div>
-              <p class="field-hint">Click a variable to insert it at cursor position.</p>
+
+            <p class="tab-info-label">Example: Jira comment</p>
+            <div class="tab-info-example">
+              Name: "Needs Info"<br />
+              Text: "Blocked — waiting on more details from reporter."<br />
+              → Click it in a Jira comment box to add this note.
             </div>
-            <div class="editor-row">
-              <div class="field-group" style="flex:1">
-                <label class="field-label">Hotkey</label>
-                <input type="text" class="field-input field-mono" id="tpl-hotkey"
-                       placeholder="Click and press keys…" readonly />
-                <p class="field-hint" id="hotkey-hint"></p>
-              </div>
-              <div class="field-group field-toggle-group">
-                <label class="field-label">Show in widget</label>
-                <label class="toggle-wrap">
-                  <input type="checkbox" id="tpl-show" checked />
-                  <span class="toggle"></span>
-                </label>
-              </div>
-            </div>
-          </div>
-          <div class="editor-footer">
-            <button class="btn btn-danger" id="btn-tpl-delete">🗑 Delete</button>
-            <div class="editor-footer-right">
-              <button class="btn btn-ghost" id="btn-tpl-cancel">Cancel</button>
-              <button class="btn btn-primary" id="btn-tpl-save">Save Template</button>
-            </div>
-          </div>
+
+            <p class="tab-info-label">What you can set</p>
+            <ul class="tab-info-list">
+              <li><strong>Icon</strong> — shown next to the name in the widget</li>
+              <li><strong>Prompt text</strong> — the text to insert; add variables like {{jira_title}} if you want</li>
+              <li><strong>Hotkey</strong> — a key combo that inserts this template</li>
+              <li><strong>Show in widget</strong> — turning this off also disables the hotkey</li>
+            </ul>
+
+            <p class="tab-info-label">About order &amp; hotkeys</p>
+            <p class="tab-info-text">
+              Drag templates to reorder them. If two templates ever share
+              the same hotkey, the one higher in the list wins.
+            </p>
+
+            <p class="tab-info-label">Where it shows up</p>
+            <p class="tab-info-text">
+              In the widget's "Prompts" tab, on any page where the
+              widget is active.
+            </p>
+          </aside>
         </div>
       </section>
 
@@ -113,22 +171,55 @@
           <button class="btn btn-primary" id="btn-add-redirect">+ Add Link</button>
         </div>
 
-        <div class="card table-card">
-          <table class="links-table" id="redirects-table">
-            <thead>
-              <tr>
-                <th style="width:32px"></th>
-                <th>Title</th>
-                <th style="min-width:280px">URL</th>
-                <th style="width:90px">Icon</th>
-                <th style="width:90px">In Widget</th>
-                <th style="width:40px"></th>
-              </tr>
-            </thead>
-            <tbody id="redirects-tbody">
-              <!-- Rendered by JS -->
-            </tbody>
-          </table>
+        <div class="tab-layout">
+          <div class="tab-layout-main">
+            <div class="card table-card">
+              <table class="links-table" id="redirects-table">
+                <thead>
+                  <tr>
+                    <th style="width:32px"></th>
+                    <th>Title</th>
+                    <th style="min-width:280px">URL</th>
+                    <th style="width:90px">Icon</th>
+                    <th style="width:90px">In Widget</th>
+                    <th style="width:90px"></th>
+                  </tr>
+                </thead>
+                <tbody id="redirects-tbody">
+                  <!-- Rendered by JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <aside class="tab-info-panel">
+            <h3 class="tab-info-title">ℹ️ How Redirects work</h3>
+            <p class="tab-info-text">
+              These are quick-launch buttons. Click one in the widget
+              to open that link — no need to search or remember URLs.
+            </p>
+
+            <p class="tab-info-label">Example</p>
+            <div class="tab-info-example">
+              Title: "Jenkins"<br />
+              URL: https://jenkins.mycompany.com<br />
+              → One click opens your CI dashboard.
+            </div>
+
+            <p class="tab-info-label">What you can set</p>
+            <ul class="tab-info-list">
+              <li><strong>Title</strong> — the button's label</li>
+              <li><strong>URL</strong> — the page it opens</li>
+              <li><strong>Icon</strong> — pick an emoji or search icons (optional — uses the site's favicon if left empty)</li>
+              <li><strong>In Widget</strong> — show or hide this button</li>
+            </ul>
+
+            <p class="tab-info-label">Where it shows up</p>
+            <p class="tab-info-text">
+              In the widget's "Links" tab, on any page where
+              the widget is active.
+            </p>
+          </aside>
         </div>
       </section>
 
@@ -137,74 +228,183 @@
         <div class="section-header">
           <div>
             <h2 class="section-title">Variables</h2>
-            <p class="section-desc">Manage dynamic variables for your prompts. Built-in variables can be edited but not deleted.</p>
+            <p class="section-desc">Reusable values for your templates. {{jira_title}} and {{jira_desc}} are default variables and can't be deleted.</p>
           </div>
         </div>
 
-        <!-- Dynamic Variables (built-in + custom merged) -->
-        <div class="subsection-header">
-          <div>
-            <div class="subsection-title">Dynamic Variables</div>
-            <p class="section-desc">Extracted from page DOM when prompt is inserted. Built-in variables cannot be deleted.</p>
-          </div>
-          <button class="btn btn-primary btn-sm" id="btn-add-custom-var">+ Add Variable</button>
-        </div>
-        <div class="card table-card">
-          <table class="links-table">
-            <thead>
-              <tr>
-                <th style="width:160px">Variable</th>
-                <th>CSS Selector</th>
-                <th style="width:180px">Domain</th>
-                <th style="width:200px">Regex <span style="font-weight:400;opacity:0.55;font-size:11px">(optional)</span></th>
-                <th style="width:130px">Actions</th>
-              </tr>
-            </thead>
-            <tbody id="dynamic-vars-tbody">
-              <!-- Rendered by JS -->
-            </tbody>
-          </table>
-        </div>
+        <div class="tab-layout">
+          <div class="tab-layout-main">
+            <!-- Dynamic Variables (built-in + custom merged) -->
+            <div class="subsection-header">
+              <div>
+                <div class="subsection-title">Dynamic Variables</div>
+                <p class="section-desc">Reads text from the current page and fills it into your templates. {{jira_title}} and {{jira_desc}} are default variables and cannot be deleted.</p>
+              </div>
+              <button class="btn btn-primary btn-sm" id="btn-add-custom-var">+ Add Variable</button>
+            </div>
+            <div class="card table-card">
+              <table class="links-table">
+                <thead>
+                  <tr>
+                    <th style="width:160px">Variable</th>
+                    <th>CSS Selector</th>
+                    <th style="width:150px">Domain</th>
+                    <th style="width:150px">Regex <span style="font-weight:400;opacity:0.55;font-size:11px">(optional)</span></th>
+                    <th style="width:175px">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="dynamic-vars-tbody">
+                  <!-- Rendered by JS -->
+                </tbody>
+              </table>
+            </div>
 
-        <!-- Static Variables -->
-        <div class="subsection-header">
-          <div>
-            <div class="subsection-title">Static Variables</div>
-            <p class="section-desc">Fixed values stored locally — substituted everywhere regardless of current page.</p>
-          </div>
-          <button class="btn btn-primary btn-sm" id="btn-add-static-var">+ Add Variable</button>
-        </div>
-        <div class="card table-card">
-          <table class="links-table">
-            <thead>
-              <tr>
-                <th style="width:160px">Variable</th>
-                <th>Value</th>
-                <th style="width:80px">Actions</th>
-              </tr>
-            </thead>
-            <tbody id="static-vars-tbody">
-              <!-- Rendered by JS -->
-            </tbody>
-          </table>
-        </div>
+            <!-- Static Variables -->
+            <div class="subsection-header">
+              <div>
+                <div class="subsection-title">Static Variables</div>
+                <p class="section-desc">A fixed value you set once. Works the same on every page.</p>
+              </div>
+              <button class="btn btn-primary btn-sm" id="btn-add-static-var">+ Add Variable</button>
+            </div>
+            <div class="card table-card">
+              <table class="links-table">
+                <thead>
+                  <tr>
+                    <th style="width:160px">Variable</th>
+                    <th>Value</th>
+                    <th style="width:90px">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="static-vars-tbody">
+                  <!-- Rendered by JS -->
+                </tbody>
+              </table>
+            </div>
 
-        <!-- Variable editor -->
-        <div class="card editor-card hidden" id="variable-editor">
-          <div class="editor-header">
-            <h3 id="var-editor-title">New Variable</h3>
-            <button class="btn-icon" id="btn-var-editor-close">✕</button>
-          </div>
-          <div class="editor-body" id="var-editor-body">
-            <!-- Filled dynamically -->
-          </div>
-          <div class="editor-footer">
-            <div></div>
-            <div class="editor-footer-right">
-              <button class="btn btn-ghost" id="btn-var-cancel">Cancel</button>
-              <button class="btn btn-primary" id="btn-var-save">Save Variable</button>
+            <!-- Variable editor -->
+            <div class="card editor-card hidden" id="variable-editor">
+              <div class="editor-header">
+                <h3 id="var-editor-title">New Variable</h3>
+                <button class="btn-icon" id="btn-var-editor-close">✕</button>
+              </div>
+              <div class="editor-body" id="var-editor-body">
+                <!-- Filled dynamically -->
+              </div>
+              <div class="editor-footer">
+                <div></div>
+                <div class="editor-footer-right">
+                  <button class="btn btn-ghost" id="btn-var-cancel">Cancel</button>
+                  <button class="btn btn-primary" id="btn-var-save">Save Variable</button>
+                </div>
+              </div>
             </div>
           </div>
+
+          <aside class="tab-info-panel tab-info-panel-sticky">
+            <h3 class="tab-info-title">ℹ️ How Variables work</h3>
+            <p class="tab-info-text">
+              Variables grab text from the page (like the task title)
+              and let you reuse it in your templates with
+              {{variable_name}}.
+            </p>
+
+            <p class="tab-info-label">Example: Dynamic</p>
+            <div class="tab-info-example">
+              Name: jira_title<br />
+              CSS Selector: h1[data-testid="issue-title"]<br />
+              → {{jira_title}} becomes the real task title.
+            </div>
+
+            <p class="tab-info-label">Example: Static</p>
+            <div class="tab-info-example">
+              Name: my_name<br />
+              Value: "Alex"<br />
+              → {{my_name}} always inserts "Alex", on any page.
+            </div>
+
+            <p class="tab-info-label">What's the difference?</p>
+            <ul class="tab-info-list">
+              <li><strong>Dynamic</strong> — reads text from the page. Changes per task.</li>
+              <li><strong>Static</strong> — a fixed value you type once. Same everywhere.</li>
+            </ul>
+
+            <p class="tab-info-label">Where it shows up</p>
+            <p class="tab-info-text">
+              Use {{variable_name}} inside any Prompt Template. It gets
+              replaced with the real value when inserted.
+            </p>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ════════════════════════════════ AUTO-FILL RULES ════════════════════════════════ -->
+      <section id="sec-autofill" class="section hidden">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Auto-Fill Rules</h2>
+            <p class="section-desc">Automatically fills a specific field on matching pages. Runs silently when the page loads — no confirmation, no indicator.</p>
+          </div>
+        </div>
+
+        <div class="tab-layout">
+          <div class="tab-layout-main">
+            <div class="subsection-header">
+              <div>
+                <div class="subsection-title">Rules</div>
+                <p class="section-desc">One rule = one field. Use * as a wildcard anywhere in the URL Pattern.</p>
+              </div>
+              <button class="btn btn-primary btn-sm" id="btn-add-autofill">+ Add Rule</button>
+            </div>
+            <div class="card table-card">
+              <table class="links-table">
+                <thead>
+                  <tr>
+                    <th style="width:220px">URL Pattern</th>
+                    <th>CSS Selector</th>
+                    <th style="width:170px">Value</th>
+                    <th style="width:70px">Enabled</th>
+                    <th style="width:90px">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="autofill-tbody">
+                  <!-- Rendered by JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <aside class="tab-info-panel tab-info-panel-sticky">
+            <h3 class="tab-info-title">ℹ️ How Auto-Fill Rules work</h3>
+            <p class="tab-info-text">
+              On every page load, each enabled rule's URL Pattern is checked
+              against the current page. If it matches, the CSS Selector is
+              located (waiting a few seconds for it to appear on
+              JS-rendered pages) and the Value is written into it.
+            </p>
+
+            <p class="tab-info-label">Example</p>
+            <div class="tab-info-example">
+              URL Pattern: https://*.my-staging-app.com/login<br />
+              CSS Selector: #password<br />
+              Value: ••••••••<br />
+              → the password field is filled automatically, no clicking.
+            </div>
+
+            <p class="tab-info-label">URL Pattern syntax</p>
+            <ul class="tab-info-list">
+              <li><code>https://app.my-staging-app.com/login</code> — exact URL</li>
+              <li><code>https://*/login</code> — any host, exact path</li>
+              <li><code>*/login/*</code> — any host, any path containing <code>/login/</code></li>
+            </ul>
+
+            <p class="tab-info-label">A note on security</p>
+            <p class="tab-info-text">
+              Values are stored locally in the browser, unencrypted — fine for
+              test/QA accounts on your own staging environments, not for
+              production credentials.
+            </p>
+          </aside>
         </div>
       </section>
 
@@ -229,31 +429,97 @@
               </div>
               <div class="theme-presets" id="theme-presets">
                 <button class="theme-btn active" data-theme="dark">
-                  <span class="theme-swatch" style="background:rgba(30,30,35,0.95)"></span>Dark
+                  <span class="theme-swatch" style="background:#1F1F21"></span>Dark
                 </button>
                 <button class="theme-btn" data-theme="light">
-                  <span class="theme-swatch" style="background:rgba(230,230,240,0.95);border:1px solid #ccc"></span>Light
+                  <span class="theme-swatch" style="background:#FFFFFF;border:1px solid #ccc"></span>Light
                 </button>
                 <button class="theme-btn" data-theme="purple">
-                  <span class="theme-swatch" style="background:rgba(60,52,137,0.95)"></span>Purple
+                  <span class="theme-swatch" style="background:#3C3489"></span>Purple
                 </button>
                 <button class="theme-btn" data-theme="red">
-                  <span class="theme-swatch" style="background:rgba(90,30,30,0.95)"></span>Red
+                  <span class="theme-swatch" style="background:#5A1E1E"></span>Red
                 </button>
                 <button class="theme-btn" data-theme="green">
-                  <span class="theme-swatch" style="background:rgba(30,70,40,0.95)"></span>Green
+                  <span class="theme-swatch" style="background:#1E4628"></span>Green
                 </button>
               </div>
             </div>
 
             <div class="settings-row">
               <div class="settings-row-label">
-                <span>Title Accent Color</span>
-                <span class="settings-row-desc">Used for the Jira/context title in the widget</span>
+                <span>Widget Color</span>
+                <span class="settings-row-desc">Solid background color of the widget. Prefilled from the selected theme — change it to use a custom color.</span>
+              </div>
+              <div class="color-row">
+                <input type="color" id="widget-color-picker" value="#1F1F21" />
+                <input type="text" class="field-input field-mono color-hex" id="widget-color-hex" value="#1F1F21" maxlength="7" />
+              </div>
+            </div>
+
+            <div class="settings-row">
+              <div class="settings-row-label">
+                <span>Widget Global Border Color</span>
+                <span class="settings-row-desc">Border for the widget shell and all internal separators (context bar, tab switcher).</span>
+              </div>
+              <div class="color-row">
+                <input type="color" id="border-color-picker" value="#1F1F21" />
+                <input type="text" class="field-input field-mono color-hex" id="border-color-hex" value="#1F1F21" maxlength="7" />
+              </div>
+            </div>
+
+            <div class="settings-row">
+              <div class="settings-row-label">
+                <span>Widget Opacity</span>
+                <span class="settings-row-desc">Widget transparency when not hovered</span>
+              </div>
+              <div class="slider-row">
+                <input type="range" id="opacity-slider" min="20" max="100" step="5" value="100" />
+                <span class="slider-val" id="opacity-val">100%</span>
+              </div>
+            </div>
+
+            <div class="settings-row">
+              <div class="settings-row-label">
+                <span>Collapsible Widget</span>
+                <span class="settings-row-desc">When enabled, the widget auto-collapses to a small button when you move the mouse away</span>
+              </div>
+              <label class="toggle-wrap">
+                <input type="checkbox" id="collapsible-toggle" />
+                <span class="toggle"></span>
+              </label>
+            </div>
+
+            <div class="settings-row">
+              <div class="settings-row-label">
+                <span>Work with buffer</span>
+                <span class="settings-row-desc">Get Context copies context to clipboard automatically. Each prompt button shows a copy icon to copy the filled prompt</span>
+              </div>
+              <label class="toggle-wrap">
+                <input type="checkbox" id="work-with-buffer-toggle" />
+                <span class="toggle"></span>
+              </label>
+            </div>
+
+            <div class="settings-row">
+              <div class="settings-row-label">
+                <span>Issue Key & Button Accent Color</span>
+                <span class="settings-row-desc">Color of the short issue ID (e.g. "TASK-123") and the "Get Context" button text</span>
               </div>
               <div class="color-row">
                 <input type="color" id="accent-color-picker" value="#ffffff" />
                 <input type="text" class="field-input field-mono color-hex" id="accent-color-hex" value="#ffffff" maxlength="7" />
+              </div>
+            </div>
+
+            <div class="settings-row">
+              <div class="settings-row-label">
+                <span>Context Title Color</span>
+                <span class="settings-row-desc">Color of the issue title (e.g. "TASK-123 Fix login bug") in the context bar</span>
+              </div>
+              <div class="color-row">
+                <input type="color" id="ctx-desc-color-picker" value="#ffffff" />
+                <input type="text" class="field-input field-mono color-hex" id="ctx-desc-color-hex" value="#ffffff" maxlength="7" />
               </div>
             </div>
 
@@ -270,23 +536,55 @@
 
             <div class="settings-row">
               <div class="settings-row-label">
-                <span>Get Context Button Text</span>
-                <span class="settings-row-desc">Text color for the Get Context button</span>
+                <span>Active Tab Color</span>
+                <span class="settings-row-desc">Color of the selected indicator strip in the Prompts/Links switcher</span>
               </div>
               <div class="color-row">
-                <input type="color" id="context-button-text-picker" value="#ffffff" />
-                <input type="text" class="field-input field-mono color-hex" id="context-button-text-hex" value="#ffffff" maxlength="7" />
+                <input type="color" id="active-tab-color-picker" value="#7F77DD" />
+                <input type="text" class="field-input field-mono color-hex" id="active-tab-color-hex" value="#7F77DD" maxlength="7" />
               </div>
             </div>
 
             <div class="settings-row">
               <div class="settings-row-label">
-                <span>Opacity (idle)</span>
-                <span class="settings-row-desc">Widget transparency when not hovered</span>
+                <span>Inactive Tab Color</span>
+                <span class="settings-row-desc">Color of the unselected indicator strip in the Prompts/Links switcher</span>
               </div>
-              <div class="slider-row">
-                <input type="range" id="opacity-slider" min="20" max="100" step="5" value="100" />
-                <span class="slider-val" id="opacity-val">100%</span>
+              <div class="color-row">
+                <input type="color" id="inactive-tab-color-picker" value="#888888" />
+                <input type="text" class="field-input field-mono color-hex" id="inactive-tab-color-hex" value="#888888" maxlength="7" />
+              </div>
+            </div>
+
+            <div class="settings-row">
+              <div class="settings-row-label">
+                <span>Button Title Color</span>
+                <span class="settings-row-desc">Color of button labels and Lucide icons</span>
+              </div>
+              <div class="color-row">
+                <input type="color" id="button-title-color-picker" value="#ffffff" />
+                <input type="text" class="field-input field-mono color-hex" id="button-title-color-hex" value="#ffffff" maxlength="7" />
+              </div>
+            </div>
+
+            <div class="settings-row">
+              <div class="settings-row-label">
+                <span>Button Hover Color</span>                <span class="settings-row-desc">Border color shown when hovering over a Prompt or Link button</span>
+              </div>
+              <div class="color-row">
+                <input type="color" id="button-hover-color-picker" value="#7F77DD" />
+                <input type="text" class="field-input field-mono color-hex" id="button-hover-color-hex" value="#7F77DD" maxlength="7" />
+              </div>
+            </div>
+
+            <div class="settings-row">
+              <div class="settings-row-label">
+                <span>Lucide Icon Color</span>
+                <span class="settings-row-desc">Color of Lucide SVG icons on buttons</span>
+              </div>
+              <div class="color-row">
+                <input type="color" id="lucide-icon-color-picker" value="#ffffff" />
+                <input type="text" class="field-input field-mono color-hex" id="lucide-icon-color-hex" value="#ffffff" maxlength="7" />
               </div>
             </div>
 
@@ -313,6 +611,39 @@
                 </button>
               </div>
             </div>
+
+            <div class="settings-row" id="shell-width-row">
+              <div class="settings-row-label">
+                <span>Vertical Widget Width</span>
+                <span class="settings-row-desc">Width of the widget when orientation is Vertical</span>
+              </div>
+              <div class="slider-row">
+                <input type="range" id="shell-width-slider" min="45" max="90" step="1" value="55" />
+                <span class="slider-val" id="shell-width-val">55px</span>
+              </div>
+            </div>
+
+            <div class="settings-row" id="shell-height-row">
+              <div class="settings-row-label">
+                <span>Horizontal Widget Height</span>
+                <span class="settings-row-desc">Height of the widget when orientation is Horizontal</span>
+              </div>
+              <div class="slider-row">
+                <input type="range" id="shell-height-slider" min="50" max="100" step="1" value="73" />
+                <span class="slider-val" id="shell-height-val">73px</span>
+              </div>
+            </div>
+
+            <div class="settings-row">
+              <div class="settings-row-label">
+                <span>Tab Switch Indicator Thickness</span>
+                <span class="settings-row-desc">Thickness of the Prompts/Links switch dashes — thicker is easier to click</span>
+              </div>
+              <div class="slider-row">
+                <input type="range" id="tab-thickness-slider" min="2" max="8" step="1" value="2" />
+                <span class="slider-val" id="tab-thickness-val">2px</span>
+              </div>
+            </div>
             <div class="settings-row">
               <div class="settings-row-label">
                 <span>Position</span>
@@ -323,13 +654,13 @@
           </div>
         </div>
 
-        <!-- Button style - Prompts -->
+        <!-- Widget Button Style -->
         <div class="settings-group">
-          <div class="settings-group-title">Button Style — Prompts</div>
+          <div class="settings-group-title">Widget Button Style</div>
           <div class="card settings-card">
             <div class="settings-row">
               <div class="settings-row-label"><span>Shape</span></div>
-              <div class="shape-btns" data-target="prompts_style.shape">
+              <div class="shape-btns" data-target="buttons_style.shape">
                 <button class="shape-btn" data-val="square">Square</button>
                 <button class="shape-btn active" data-val="rounded">Rounded</button>
                 <button class="shape-btn" data-val="pill">Pill</button>
@@ -337,35 +668,8 @@
               </div>
             </div>
             <div class="settings-row">
-              <div class="settings-row-label"><span>Background</span></div>
-              <div class="shape-btns" data-target="prompts_style.background">
-                <button class="shape-btn active" data-val="transparent">Transparent</button>
-                <button class="shape-btn" data-val="accent">Accent</button>
-                <button class="shape-btn" data-val="custom">Custom</button>
-              </div>
-            </div>
-            <div class="settings-row hidden" id="prompts-custom-color-row">
-              <div class="settings-row-label">
-                <span>Custom Background Color</span>
-              </div>
-              <div class="color-row">
-                <input type="color" id="prompts-custom-picker" value="#7F77DD" />
-                <input type="text" class="field-input field-mono color-hex" id="prompts-custom-hex" value="#7F77DD" maxlength="7" />
-              </div>
-            </div>
-            <div class="settings-row hidden" id="prompts-accent-color-row">
-              <div class="settings-row-label">
-                <span>Prompt Button Accent Color</span>
-                <span class="settings-row-desc">Used for prompt button background and border when Background is Accent</span>
-              </div>
-              <div class="color-row">
-                <input type="color" id="prompts-accent-picker" value="#7F77DD" />
-                <input type="text" class="field-input field-mono color-hex" id="prompts-accent-hex" value="#7F77DD" maxlength="7" />
-              </div>
-            </div>
-            <div class="settings-row">
               <div class="settings-row-label"><span>Size</span></div>
-              <div class="shape-btns" data-target="prompts_style.size">
+              <div class="shape-btns" data-target="buttons_style.size">
                 <button class="shape-btn active" data-val="small">Small</button>
                 <button class="shape-btn" data-val="medium">Medium</button>
                 <button class="shape-btn" data-val="large">Large</button>
@@ -374,74 +678,12 @@
             <div class="settings-row">
               <div class="settings-row-label">
                 <span>Buttons per page</span>
-                <span class="settings-row-desc">Before pagination kicks in (3–8)</span>
+                <span class="settings-row-desc">How many buttons fit before extra ones move to the next page</span>
               </div>
               <div class="counter-row">
-                <button class="counter-btn" data-action="dec" data-target="prompts_style.buttonsPerPage">−</button>
-                <span class="counter-val" id="prompts-per-page">3</span>
-                <button class="counter-btn" data-action="inc" data-target="prompts_style.buttonsPerPage">+</button>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Button style - Redirector -->
-        <div class="settings-group">
-          <div class="settings-group-title">Button Style — Redirector</div>
-          <div class="card settings-card">
-            <div class="settings-row">
-              <div class="settings-row-label"><span>Shape</span></div>
-              <div class="shape-btns" data-target="redirector_style.shape">
-                <button class="shape-btn" data-val="square">Square</button>
-                <button class="shape-btn active" data-val="rounded">Rounded</button>
-                <button class="shape-btn" data-val="pill">Pill</button>
-                <button class="shape-btn" data-val="circle">Circle</button>
-              </div>
-            </div>
-            <div class="settings-row">
-              <div class="settings-row-label"><span>Background</span></div>
-              <div class="shape-btns" data-target="redirector_style.background">
-                <button class="shape-btn active" data-val="transparent">Transparent</button>
-                <button class="shape-btn" data-val="accent">Accent</button>
-                <button class="shape-btn" data-val="custom">Custom</button>
-              </div>
-            </div>
-            <div class="settings-row hidden" id="redirector-custom-color-row">
-              <div class="settings-row-label">
-                <span>Custom Background Color</span>
-              </div>
-              <div class="color-row">
-                <input type="color" id="redirector-custom-picker" value="#DC5050" />
-                <input type="text" class="field-input field-mono color-hex" id="redirector-custom-hex" value="#DC5050" maxlength="7" />
-              </div>
-            </div>
-            <div class="settings-row hidden" id="redirector-accent-color-row">
-              <div class="settings-row-label">
-                <span>Redirector Button Accent Color</span>
-                <span class="settings-row-desc">Used for redirector button background and border when Background is Accent</span>
-              </div>
-              <div class="color-row">
-                <input type="color" id="red-accent-picker" value="#DC5050" />
-                <input type="text" class="field-input field-mono color-hex" id="red-accent-hex" value="#DC5050" maxlength="7" />
-              </div>
-            </div>
-            <div class="settings-row">
-              <div class="settings-row-label"><span>Size</span></div>
-              <div class="shape-btns" data-target="redirector_style.size">
-                <button class="shape-btn active" data-val="small">Small</button>
-                <button class="shape-btn" data-val="medium">Medium</button>
-                <button class="shape-btn" data-val="large">Large</button>
-              </div>
-            </div>
-            <div class="settings-row">
-              <div class="settings-row-label">
-                <span>Buttons per page</span>
-                <span class="settings-row-desc">Before pagination kicks in (3–8)</span>
-              </div>
-              <div class="counter-row">
-                <button class="counter-btn" data-action="dec" data-target="redirector_style.buttonsPerPage">−</button>
-                <span class="counter-val" id="redirects-per-page">3</span>
-                <button class="counter-btn" data-action="inc" data-target="redirector_style.buttonsPerPage">+</button>
+                <button class="counter-btn" data-action="dec" data-target="buttons_style.buttonsPerPage">−</button>
+                <span class="counter-val" id="buttons-per-page">3</span>
+                <button class="counter-btn" data-action="inc" data-target="buttons_style.buttonsPerPage">+</button>
               </div>
             </div>
           </div>
@@ -451,10 +693,21 @@
         <div class="settings-group">
           <div class="settings-group-title">Allowed Domains</div>
           <div class="card settings-card">
+            <div class="settings-row">
+              <div class="settings-row-label">
+                <span>Show floating widget</span>
+                <span class="settings-row-desc">Turns the widget off everywhere, without affecting Auto-Fill Rules — those run independently of this setting and of the domains below.</span>
+              </div>
+              <label class="toggle-wrap">
+                <input type="checkbox" id="widget-enabled-toggle" />
+                <span class="toggle"></span>
+              </label>
+            </div>
+
             <div class="settings-row settings-row-col">
               <div class="settings-row-label">
                 <span>Show widget on these domains</span>
-                <span class="settings-row-desc">Comma-separated. Supports wildcards: *.atlassian.net</span>
+                <span class="settings-row-desc">Separate multiple domains with a comma. Use * to match anything, e.g. *.atlassian.net matches any Atlassian site.</span>
               </div>
               <input type="text" class="field-input" id="allowed-domains"
                      value="*.atlassian.net, *.atlassian.com" />
@@ -493,13 +746,13 @@
           <div class="card settings-card">
             <div class="settings-row settings-row-col">
               <div class="settings-row-label">
-                <span>Export all settings</span>
+                <span>Export everything</span>
                 <span class="settings-row-desc">
                   Saves templates, redirects, variables, and widget settings to
                   <code>j-dock-backup.json</code>
                 </span>
               </div>
-              <button class="btn btn-ghost" id="btn-export">⬇ Export Templates</button>
+              <button class="btn btn-ghost" id="btn-export">⬇ Export Backup</button>
             </div>
           </div>
         </div>
@@ -510,7 +763,7 @@
             <div class="settings-row settings-row-col">
               <div class="settings-row-label">
                 <span>Import from backup file</span>
-                <span class="settings-row-desc">Load a previously exported JSON configuration file.</span>
+                <span class="settings-row-desc">Load a previously exported JSON file. This can include templates, redirects, variables, and widget settings.</span>
               </div>
 
               <div class="import-file-row">
@@ -522,10 +775,13 @@
               <div class="import-mode hidden" id="import-mode-block">
                 <p class="field-label" style="margin-bottom:8px">Import mode</p>
                 <label class="radio-label">
-                  <input type="radio" name="import-mode" value="replace" checked /> Replace existing templates
+                  <input type="radio" name="import-mode" value="replace" checked />
+                  Replace everything — templates, redirects, variables, and widget settings
                 </label>
+                <p class="field-hint" style="margin:2px 0 10px 24px;color:var(--red)">⚠ This deletes your current data and can't be undone.</p>
                 <label class="radio-label">
-                  <input type="radio" name="import-mode" value="merge" /> Merge with existing templates
+                  <input type="radio" name="import-mode" value="merge" />
+                  Merge with what you have — adds new items, keeps your current ones
                 </label>
 
                 <div class="import-error hidden" id="import-error"></div>
@@ -546,6 +802,6 @@
   <!-- Toast notification -->
   <div class="toast hidden" id="toast"></div>
 
-  <script src="options.js"></script>
+  <script type="module" src="options.js"></script>
 </body>
 </html>

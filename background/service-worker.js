@@ -16,9 +16,18 @@ chrome.runtime.onInstalled.addListener(async (details) => {
       variables: defaults.variables,
       widget:    defaults.widget,
       context:   defaults.context,
+      autofill:  defaults.autofill,
     });
     console.log('[J-Dock] Initialized with defaults.');
   }
+});
+
+// ─── Toolbar icon click ─────────────────────────────────────────────────────
+// No default_popup is set, so without this listener clicking the icon does
+// nothing at all. Open the options page instead — that's where all the
+// actionable settings live.
+chrome.action.onClicked.addListener(() => {
+  chrome.runtime.openOptionsPage();
 });
 
 // ─── Message handler ──────────────────────────────────────────────────────
@@ -33,11 +42,12 @@ async function handleMessage(message, sender, sendResponse) {
 
     case 'SAVE_CONTEXT': {
       const context = {
-        url:      message.context.url   ?? '',
-        key:      message.context.key   ?? '',
-        title:    message.context.title ?? '',
-        desc:     message.context.desc  ?? '',
-        ac:       message.context.ac    ?? '',
+        url:        message.context.url        ?? '',
+        key:        message.context.key        ?? '',
+        title:      message.context.title      ?? '',
+        desc:       message.context.desc       ?? '',
+        ac:         message.context.ac         ?? '',
+        customVars: message.context.customVars ?? {},
         loadedAt: Date.now(),
       };
       await saveStorage({ context });
@@ -62,6 +72,12 @@ async function handleMessage(message, sender, sendResponse) {
     case 'GET_ALL_STORAGE': {
       const data = await loadStorage();
       sendResponse(data);
+      break;
+    }
+
+    case 'OPEN_OPTIONS': {
+      chrome.runtime.openOptionsPage();
+      sendResponse({ success: true });
       break;
     }
 

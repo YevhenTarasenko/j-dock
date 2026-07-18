@@ -1,667 +1,901 @@
 /* content/widget.css — J-Dock floating widget */
 
 #qa-pm-widget {
-  position: fixed;
-  z-index: 2147483647;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  font-size: 12px;
-  user-select: none;
-  transition: opacity 0.3s ease;
+    position: fixed;
+    z-index: 2147483647;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 12px;
+    user-select: none;
+    transition: opacity 0.3s ease;
 }
 
-#qa-pm-widget:hover { opacity: 1 !important; }
+#qa-pm-widget:hover {
+    opacity: 1 !important;
+}
 
 /* ── Shell ─────────────────────────────────────────── */
 
 .qa-pm-shell {
-  display: flex;
-  flex-direction: column;
-  border-radius: 14px;
-  overflow: hidden;
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  box-shadow: 0 8px 32px rgba(0,0,0,0.45), 0 0 0 1px rgba(255,255,255,0.08);
-  width: 70px;
-  min-width: 70px;
-  max-width: 70px;
-  font-size: 10px;
+    display: flex;
+    flex-direction: column;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--qa-pm-shell-border, rgba(255, 255, 255, 0.13));
+    width: var(--qa-pm-shell-width, 55px);
+    min-width: var(--qa-pm-shell-width, 55px);
+    max-width: var(--qa-pm-shell-width, 55px);
+    font-size: 10px;
 }
 
 .qa-pm-shell.horizontal {
-  flex-direction: column;
-  width: 194px;
-  min-width: 194px;
-  max-width: 194px;
-  height: 85px;
-  min-height: 85px;
-  max-height: 85px;
-  position: relative;
+    flex-direction: column;
+    width: auto;
+    min-width: unset;
+    max-width: unset;
+    height: var(--qa-pm-shell-height, 73px);
+    min-height: var(--qa-pm-shell-height, 73px);
+    max-height: var(--qa-pm-shell-height, 73px);
+    position: relative;
 }
 
 /* ── Context bar ───────────────────────────────────── */
 
 .qa-pm-context {
-  padding: 5px 6px 5px;
-  border-bottom: 1px solid rgba(255,255,255,0.08);
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 3px;
-  height: 54px;
-  min-height: 54px;
-  max-height: 54px;
-  overflow: hidden;
-  flex-shrink: 0;
-  box-sizing: border-box;
-  position: relative;
+    padding: 2px 4px;
+    border-bottom: 1px solid var(--qa-pm-shell-border, rgba(255, 255, 255, 0.13));
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2px;
+    height: 52px;
+    min-height: 52px;
+    max-height: 52px;
+    overflow: hidden;
+    flex-shrink: 0;
+    box-sizing: border-box;
+    position: relative;
 }
 
 .qa-pm-context-info {
-  flex: 1;
-  min-width: 0;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  width: 100%;
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
 }
 
+
 .qa-pm-context-key {
-  font-size: 10px;
-  font-weight: 600;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  text-align: center;
-  width: 100%;
+    font-size: 8px;
+    font-weight: 600;
+    line-height: 1.15;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-align: center;
+    width: 100%;
 }
 
 .qa-pm-context-title {
-  font-size: 7px;
-  opacity: 0.6;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  margin-top: 1px;
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  line-height: 1.3;
-  word-break: break-word;
-  text-align: center;
-  width: 100%;
+    font-size: 7px;
+    color: var(--qa-pm-ctx-title-color, inherit);
+    opacity: 0.6;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-top: 1px;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    line-height: 1.25;
+    word-break: break-word;
+    text-align: center;
+    width: 100%;
 }
 
 .qa-pm-context-clear {
-  background: none;
-  border: none;
-  cursor: pointer;
-  font-size: 10px;
-  padding: 1px 3px;
-  border-radius: 4px;
-  color: inherit;
-  opacity: 0;
-  transition: opacity 0.2s;
-  position: absolute;
-  top: 4px;
-  right: 4px;
-  line-height: 1;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 2px 4px;
+    border-radius: 4px;
+    color: var(--qa-pm-clear-btn-color, currentColor);
+    opacity: 0;
+    transition: opacity 0.15s, background 0.15s;
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    line-height: 1;
+    filter: drop-shadow(0 0 1px rgba(0,0,0,0.4));
 }
-.qa-pm-context:hover .qa-pm-context-clear { opacity: 0.7; }
-.qa-pm-context-clear:hover { opacity: 1 !important; }
+.qa-pm-context:hover .qa-pm-context-clear {
+    opacity: 0.9;
+    background: rgba(128, 128, 128, 0.22);
+}
+.qa-pm-context-clear:hover {
+    opacity: 1 !important;
+    background: rgba(128, 128, 128, 0.38) !important;
+}
 
 .qa-pm-context.action-visible:not(.horizontal) {
-  align-items: center;
+    align-items: center;
 }
 
 .qa-pm-context.action-visible:not(.horizontal) .qa-pm-context-info {
-  justify-content: center;
+    justify-content: center;
 }
 
 .qa-pm-context.action-visible:not(.horizontal) .qa-pm-context-head,
-.qa-pm-context.action-visible:not(.horizontal) .qa-pm-context-title {
-  display: none !important;
+.qa-pm-context.action-visible:not(.horizontal) .qa-pm-context-title,
+.qa-pm-context.action-visible:not(.horizontal) .qa-pm-context-clear {
+    display: none !important;
 }
 
+/* Horizontal context bar */
 .qa-pm-shell.horizontal .qa-pm-context {
-  height: 20px;
-  min-height: 20px;
-  max-height: 20px;
-  padding: 2px 5px;
-  align-items: center;
-  gap: 3px;
-  border-bottom: 1px solid rgba(255,255,255,0.06);
+    height: 18px;
+    min-height: 18px;
+    max-height: 18px;
+    padding: 1px 4px;
+    align-items: center;
+    gap: 3px;
+    border-bottom: 1px solid var(--qa-pm-shell-border, rgba(255, 255, 255, 0.13));
 }
 
 .qa-pm-shell.horizontal .qa-pm-context-info {
-  min-width: 0;
-  flex: 1;
-  flex-direction: row;
-  align-items: center;
-  justify-content: flex-start;
-  gap: 4px;
+    min-width: 0;
+    flex: 1;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 4px;
 }
 
 .qa-pm-shell.horizontal .qa-pm-context-head {
-  display: flex !important;
-  align-items: center !important;
-  justify-content: flex-start !important;
-  flex: 0 0 auto;
-  min-width: 0;
-  width: auto !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    flex: 0 0 auto;
+    min-width: 0;
+    width: auto !important;
 }
 
 .qa-pm-shell.horizontal .qa-pm-context-key {
-  width: auto;
-  max-width: 82px;
-  flex: 0 1 auto;
-  font-size: 9px !important;
-  line-height: 16px;
-  text-align: left !important;
+    width: auto;
+    max-width: 72px;
+    flex: 0 1 auto;
+    font-size: 8px !important;
+    line-height: 14px;
+    text-align: left !important;
 }
 
 .qa-pm-shell.horizontal .qa-pm-context-title {
-  flex: 1;
-  min-width: 0;
-  display: block;
-  -webkit-line-clamp: unset;
-  -webkit-box-orient: initial;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  margin-top: 0;
-  font-size: 9px;
-  line-height: 16px;
-  text-align: left !important;
-  opacity: 0.72;
+    flex: 1;
+    min-width: 0;
+    display: block;
+    -webkit-line-clamp: unset;
+    -webkit-box-orient: initial;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-top: 0;
+    font-size: 8px;
+    line-height: 14px;
+    text-align: left !important;
+    opacity: 0.72;
 }
 
 .qa-pm-shell.horizontal .qa-pm-context-clear {
-  display: flex;
-  position: static;
-  flex: 0 0 14px;
-  width: 14px;
-  height: 14px;
-  align-items: center;
-  justify-content: center;
-  padding: 0;
-  font-size: 9px;
-  border-radius: 4px;
-  opacity: 0.45;
+    display: flex;
+    position: static;
+    flex: 0 0 12px;
+    width: 12px;
+    height: 12px;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    font-size: 8px;
+    border-radius: 3px;
+    opacity: 0.45;
 }
 .qa-pm-shell.horizontal .qa-pm-context-clear:hover {
-  background: rgba(255,255,255,0.12);
-  opacity: 0.9 !important;
+    background: rgba(255, 255, 255, 0.12);
+    opacity: 0.9 !important;
 }
 
 .qa-pm-context.action-visible.horizontal .qa-pm-context-info {
-  justify-content: center;
+    justify-content: center;
 }
 
 .qa-pm-context.action-visible.horizontal .qa-pm-context-head,
 .qa-pm-context.action-visible.horizontal .qa-pm-context-title,
 .qa-pm-context.action-visible.horizontal .qa-pm-context-clear {
-  display: none !important;
+    display: none !important;
 }
 
-.qa-pm-shell.horizontal .qa-pm-context-arrow {
-  flex: 0 0 18px;
-  width: 18px;
-  height: 16px;
-  padding: 0;
-  font-size: 11px;
-  line-height: 14px;
-  border-radius: 4px;
-}
-
-/* ── Tab nav arrows ────────────────────────────────── */
+/* ── Tab switcher indicators ───────────────────────── */
+/* Vertical: horizontal dashes below context bar */
 
 .qa-pm-tabnav {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 1px 4px;
-  border-bottom: 1px solid rgba(255,255,255,0.07);
-  min-height: 18px;
-  max-height: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 0;
+    border-bottom: 1px solid var(--qa-pm-shell-border, rgba(255, 255, 255, 0.13));
+    min-height: calc(var(--qa-pm-tab-thickness, 2px) + 10px);
+    max-height: calc(var(--qa-pm-tab-thickness, 2px) + 10px);
+    box-sizing: border-box;
 }
 
+/* Horizontal: vertical dashes to the right of buttons */
 .qa-pm-tabnav.horizontal {
-  border-bottom: none;
-  border-right: 1px solid rgba(255,255,255,0.07);
-  flex-direction: column;
-  padding: 6px 4px;
-  justify-content: center;
-  gap: 3px;
-  min-height: unset;
-  max-height: unset;
+    border-bottom: none;
+    border-left: 1px solid var(--qa-pm-shell-border, rgba(255, 255, 255, 0.13));
+    flex-direction: column;
+    padding: 0;
+    justify-content: center;
+    align-items: center;
+    gap: 4px;
+    min-height: unset;
+    max-height: unset;
+    min-width: calc(var(--qa-pm-tab-thickness, 2px) + 4px);
+    width: calc(var(--qa-pm-tab-thickness, 2px) + 4px);
+    flex-shrink: 0;
 }
 
-.qa-pm-arrow {
-  background: none;
-  border: none;
-  cursor: pointer;
-  font-size: 10px;
-  padding: 1px 4px;
-  border-radius: 4px;
-  transition: opacity 0.15s, background 0.15s;
-  color: inherit;
-  line-height: 1;
-  opacity: 0.35;
-}
-.qa-pm-arrow:not(.disabled):hover { background: rgba(255,255,255,0.12); opacity: 0.8; }
-.qa-pm-arrow.disabled { opacity: 0.12; cursor: default; }
-
-.qa-pm-tab-label {
-  font-size: 9px;
-  opacity: 0.4;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+.qa-pm-tab-indicator {
+    cursor: pointer;
+    border-radius: 2px;
+    transition: background 0.15s, opacity 0.15s;
 }
 
-/* ── Pagination dots — fixed height so widget never jumps ── */
+/* Vertical layout: horizontal dashes 16×2px (default) */
+.qa-pm-tabnav:not(.horizontal) .qa-pm-tab-indicator {
+    width: 16px;
+    height: var(--qa-pm-tab-thickness, 2px);
+    background: var(--qa-pm-tab-inactive, rgba(255, 255, 255, 0.25));
+}
+.qa-pm-tabnav:not(.horizontal) .qa-pm-tab-indicator.active {
+    background: var(--qa-pm-tab-active, #7f77dd);
+}
 
-.qa-pm-dots {
-  display: flex;
-  justify-content: center;
-  gap: 4px;
-  padding: 4px 6px 5px;
-  min-height: 17px;
-  max-height: 17px;
-  box-sizing: border-box;
+/* Horizontal layout: vertical dashes 2×16px (default) */
+.qa-pm-tabnav.horizontal .qa-pm-tab-indicator {
+    width: var(--qa-pm-tab-thickness, 2px);
+    height: 16px;
+    background: var(--qa-pm-tab-inactive, rgba(255, 255, 255, 0.25));
+}
+.qa-pm-tabnav.horizontal .qa-pm-tab-indicator.active {
+    background: var(--qa-pm-tab-active, #7f77dd);
+}
+
+.qa-pm-tab-indicator:hover {
+    opacity: 0.85;
+}
+
+/* ── Page scroll indicator ─────────────────────────── */
+
+/* Vertical: 2px wide strip on the right side of buttons area */
+.qa-pm-page-indicator {
+    position: absolute;
+    border-radius: 2px;
+    background: var(--qa-pm-scroll-color, rgba(255, 255, 255, 0.35));
+    opacity: 0;
+    transition: opacity 0.2s;
+    pointer-events: none;
+}
+
+#qa-pm-widget:hover .qa-pm-page-indicator {
+    opacity: 1;
+}
+
+/* Vertical: right edge, vertical strip */
+.qa-pm-page-indicator.vertical {
+    width: 2px;
+    right: 2px;
+    top: var(--qa-pm-pi-top, 0px);
+    height: var(--qa-pm-pi-h, 100%);
+}
+
+/* Horizontal: bottom edge, horizontal strip */
+.qa-pm-page-indicator.horizontal {
+    height: 2px;
+    bottom: 2px;
+    left: var(--qa-pm-pi-left, 0px);
+    width: var(--qa-pm-pi-w, 100%);
 }
 
 /* ── Buttons area ──────────────────────────────────── */
 
-.qa-pm-buttons {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  padding: 6px;
-  overflow: hidden;
-  align-items: stretch;
+.qa-pm-buttons-wrap {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
 }
-/* When circle shape, center buttons */
-.qa-pm-buttons.circle-mode {
-  align-items: center;
-  gap: 6px;
+
+.qa-pm-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    padding: 0;
+    align-items: stretch;
+    box-sizing: border-box;
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    scroll-behavior: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+.qa-pm-buttons::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
 }
 
 .qa-pm-shell.horizontal .qa-pm-main {
-  display: flex;
-  flex-direction: row;
-  height: 65px;
-  min-height: 65px;
-  max-height: 65px;
+    display: flex;
+    flex-direction: row;
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
 }
 
 .qa-pm-shell.horizontal .qa-pm-buttons-wrap {
-  flex: 1;
-  min-width: 0;
+    flex-direction: row;
+    overflow: hidden;
+    position: relative;
 }
 
 .qa-pm-shell.horizontal .qa-pm-buttons {
-  flex-direction: row;
-  flex-wrap: nowrap;
-  overflow-x: auto;
-  box-sizing: border-box;
-  height: 65px !important;
-  min-height: 65px !important;
-  max-height: 65px !important;
-  padding: 3px 5px 3px 4px;
-  gap: 4px;
-  align-items: center;
-  scrollbar-width: none;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-behavior: auto;
+    overscroll-behavior: contain;
+    height: 100% !important;
+    min-height: unset !important;
+    max-height: unset !important;
+    padding: 1px 2px;
+    gap: 0;
+    align-items: center;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
 }
-.qa-pm-shell.horizontal .qa-pm-buttons::-webkit-scrollbar { display: none; }
-.qa-pm-shell.horizontal .qa-pm-dots {
-  width: 18px;
-  min-width: 18px;
-  height: 65px !important;
-  min-height: 65px !important;
-  max-height: 65px !important;
-  padding: 8px 4px;
-  box-sizing: border-box;
-  flex-direction: column !important;
-  align-items: center;
-  justify-content: center !important;
-  gap: 4px;
-  border-left: 1px solid rgba(255,255,255,0.06);
-}
-/* Horizontal dot: same look as vertical but rotated — tall pill */
-.qa-pm-shell.horizontal .qa-pm-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 4px;
-  background: rgba(255,255,255,0.2);
-  transition: background 0.2s, height 0.2s;
-  cursor: pointer;
-}
-.qa-pm-shell.horizontal .qa-pm-dot.active {
-  height: 14px;
-  background: rgba(255,255,255,0.7);
+.qa-pm-shell.horizontal .qa-pm-buttons::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
 }
 
 /* ── Individual button ─────────────────────────────── */
 
 .qa-pm-btn {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 3px;
-  padding: 8px 6px;
-  border: 1px solid rgba(255,255,255,0.08);
-  border-radius: 10px;
-  cursor: pointer;
-  transition: transform 0.15s, background 0.15s, border-color 0.15s;
-  text-align: center;
-  position: relative;
-  background: rgba(255,255,255,0.05);
-  color: inherit;
-  width: 100%;
-  min-height: 64px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1px;
+    padding: 2px 2px;
+    border: 0.5px solid transparent;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+    text-align: center;
+    position: relative;
+    background: transparent;
+    color: inherit;
+    width: 100%;
+    height: 55px;
+    min-height: 55px;
+    max-height: 55px;
+    box-sizing: border-box;
+    overflow: hidden;
 }
 
 .qa-pm-shell.horizontal .qa-pm-btn {
-  box-sizing: border-box;
-  width: 54px;
-  min-width: 54px;
-  flex-shrink: 0;
-  height: 59px;
-  min-height: 59px;
-  max-height: 59px;
-  padding: 4px 5px;
-  overflow: hidden;
+    width: 55px;
+    min-width: 55px;
+    max-width: 55px;
+    flex-shrink: 0;
+    height: 55px;
+    min-height: 55px;
+    max-height: 55px;
+    padding: 2px 2px;
+    gap: 0;
 }
 
-/* Size variants */
-.qa-pm-btn.size-small  { min-height: 54px; padding: 6px 5px; }
-.qa-pm-btn.size-large  { min-height: 76px; padding: 10px 8px; }
+/* Size variants — height stays fixed 56px regardless */
+.qa-pm-btn.size-small {
+    height: 55px;
+    min-height: 55px;
+    max-height: 55px;
+    padding: 2px 2px;
+}
+.qa-pm-btn.size-large {
+    height: 55px;
+    min-height: 55px;
+    max-height: 55px;
+    padding: 2px 2px;
+}
 
 .qa-pm-shell.horizontal .qa-pm-btn.size-small,
 .qa-pm-shell.horizontal .qa-pm-btn.size-large {
-  width: 54px;
-  min-width: 54px;
-  height: 59px;
-  min-height: 59px;
-  max-height: 59px;
-  padding: 4px 5px;
+    width: 55px;
+    min-width: 55px;
+    max-width: 55px;
+    height: 55px;
+    min-height: 55px;
+    max-height: 55px;
 }
 
-.qa-pm-btn:hover {
-  background: rgba(255,255,255,0.12);
-  border-color: rgba(255,255,255,0.18);
-  transform: translateY(-1px);
+.qa-pm-shell.horizontal .qa-pm-btn.shape-circle {
+    width: 55px !important;
+    height: 55px !important;
+    min-width: 55px !important;
+    max-width: 55px !important;
+    min-height: 55px !important;
+    max-height: 55px !important;
+}
+
+/* Hover — inset 2px from the button's own edge via pseudo-element, so the
+   highlight doesn't merge with the widget's outer border / scroll strip */
+.qa-pm-btn::after {
+    content: "";
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    right: 2px;
+    bottom: 2px;
+    border-radius: 6px;
+    border: 0.5px solid transparent;
+    background: transparent;
+    pointer-events: none;
+    transition: background 0.15s, border-color 0.15s;
+}
+.qa-pm-btn:hover::after {
+    background: transparent;
+    border-color: var(--qa-pm-btn-hover-border, rgba(255, 255, 255, 0.5));
+}
+
+/* Hotkey opacity fade on hover */
+.qa-pm-btn:hover .qa-pm-btn-hotkey {
+    opacity: 0.6;
+    transition: opacity 0.15s;
 }
 
 /* Shape variants */
-.qa-pm-btn.shape-square  { border-radius: 4px; }
-.qa-pm-btn.shape-rounded { border-radius: 10px; }
-.qa-pm-btn.shape-pill    { border-radius: 999px; }
-.qa-pm-btn.shape-circle  { border-radius: 50%; width: 54px !important; min-width: 54px !important; height: 54px !important; max-height: 54px !important; padding: 0; min-height: 54px !important; align-self: center; }
-
-/* Background variants */
-.qa-pm-btn.bg-transparent { background: rgba(255,255,255,0.05); }
-.qa-pm-btn.bg-accent      { background: rgba(127,119,221,0.25); border-color: rgba(127,119,221,0.4); }
-.qa-pm-btn.bg-custom      { /* set via inline style */ }
+.qa-pm-btn.shape-square {
+    border-radius: 4px;
+}
+.qa-pm-btn.shape-square::after {
+    border-radius: 2px;
+}
+.qa-pm-btn.shape-rounded {
+    border-radius: 8px;
+}
+.qa-pm-btn.shape-rounded::after {
+    border-radius: 6px;
+}
+.qa-pm-btn.shape-pill {
+    border-radius: 999px;
+}
+.qa-pm-btn.shape-pill::after {
+    border-radius: 999px;
+}
+.qa-pm-btn.shape-circle {
+    border-radius: 50%;
+    width: 47px !important;
+    min-width: 47px !important;
+    height: 47px !important;
+    max-height: 47px !important;
+    min-height: 47px !important;
+    padding: 0;
+    align-self: center;
+}
+.qa-pm-btn.shape-circle::after {
+    border-radius: 50%;
+}
 
 /* Insert animation */
 .qa-pm-btn.state-inserted {
-  animation: qa-pm-insert 0.35s ease;
+    animation: qa-pm-insert 0.35s ease;
 }
 @keyframes qa-pm-insert {
-  0%   { transform: scale(1); }
-  40%  { transform: scale(1.1); }
-  100% { transform: scale(1); }
+    0% {
+        transform: scale(1);
+    }
+    40% {
+        transform: scale(1.06);
+    }
+    100% {
+        transform: scale(1);
+    }
 }
 
 .qa-pm-btn-icon {
-  font-size: 17px;
-  line-height: 1;
-  flex-shrink: 0;
+    font-size: 15px;
+    line-height: 1;
+    flex-shrink: 0;
+    color: var(--qa-pm-btn-title-color, currentColor) !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
-.qa-pm-btn.size-small .qa-pm-btn-icon { font-size: 14px; }
-.qa-pm-btn.size-large .qa-pm-btn-icon { font-size: 22px; }
-.qa-pm-btn.shape-circle .qa-pm-btn-icon { font-size: 18px; }
-.qa-pm-shell.horizontal .qa-pm-btn-icon { font-size: 15px; }
+.qa-pm-btn-icon svg {
+    stroke: var(--qa-pm-lucide-color, currentColor) !important;
+}
+.qa-pm-btn.size-small .qa-pm-btn-icon { font-size: 15px; }
+.qa-pm-btn.size-large .qa-pm-btn-icon { font-size: 15px; }
+.qa-pm-btn.shape-circle .qa-pm-btn-icon { font-size: 16px; }
 
 .qa-pm-btn-name {
-  font-size: 10px;
-  font-weight: 500;
-  word-break: break-word;
-  overflow-wrap: break-word;
-  text-align: center;
-  line-height: 1.3;
-  max-width: 100%;
+    font-size: 8px;
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-align: center;
+    line-height: 1.2;
+    max-width: 100%;
+    color: var(--qa-pm-btn-title-color, currentColor) !important;
 }
-.qa-pm-btn.size-small .qa-pm-btn-name { font-size: 9px; }
-.qa-pm-btn.size-large .qa-pm-btn-name { font-size: 11px; }
-.qa-pm-btn.shape-circle .qa-pm-btn-name { display: none; }
+.qa-pm-btn.size-small .qa-pm-btn-name {
+    font-size: 8px;
+}
+.qa-pm-btn.size-large .qa-pm-btn-name {
+    font-size: 8px;
+}
+.qa-pm-btn.shape-circle .qa-pm-btn-name {
+    display: none;
+}
 
-/* Vertical: clip hotkey so it never overflows button bounds */
+/* Horizontal: shrink icon/name/hotkey so all three fit in the 55px shell height */
+/* Links button: no hotkey, allow 2-line title */
+.qa-pm-btn.redirect-btn .qa-pm-btn-name {
+    white-space: normal;
+    -webkit-line-clamp: 2;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
 .qa-pm-btn-hotkey {
-  font-size: 9px;
-  opacity: 0.45;
-  font-family: monospace;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  max-width: 100%;
+    font-size: 7px;
+    opacity: 0.35;
+    font-family: monospace;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+    transition: opacity 0.15s;
 }
 
-/* Horizontal: smaller hotkey to fit compact button */
-.qa-pm-shell.horizontal .qa-pm-btn-hotkey {
-  font-size: 8px;
-  opacity: 0.4;
+/* Redirect button spacer — removed, no longer needed */
+.qa-pm-btn-spacer {
+    display: none;
 }
 
-/* Redirect button — no hotkey row, empty 3rd row */
-.qa-pm-btn-spacer { height: 10px; }
+/* ── Copy-to-clipboard button on prompt buttons ────── */
 
-.qa-pm-dot {
-  width: 14px;
-  height: 8px;
-  border-radius: 4px;
-  background: rgba(255,255,255,0.2);
-  transition: background 0.2s, width 0.2s;
-  cursor: pointer;
-}
-.qa-pm-dot.active {
-  background: rgba(255,255,255,0.7);
-  width: 20px;
-}
-
-/* ── Widget top bar ────────────────────────────────── */
-
-.qa-pm-widget-bar {
-  display: grid;
-  grid-template-columns: 1fr 16px;
-  align-items: center;
-  min-height: 12px;
-  padding: 1px 2px 0 6px;
-  gap: 2px;
-  border-bottom: 1px solid rgba(255,255,255,0.04);
+.qa-pm-btn-copy {
+    position: absolute;
+    top: 3px;
+    right: 3px;
+    width: 16px;
+    height: 16px;
+    display: none; /* hidden by default — shown only when workWithBuffer is ON */
+    align-items: center;
+    justify-content: center;
+    border-radius: 3px;
+    opacity: 0;
+    transition: opacity 0.15s, background 0.15s;
+    cursor: pointer;
+    color: var(--qa-pm-lucide-color, currentColor);
+    z-index: 2;
 }
 
-.qa-pm-shell.horizontal .qa-pm-widget-bar {
-  display: none;
+/* visible class is added by JS when workWithBuffer = true */
+.qa-pm-btn-copy.visible {
+    display: flex;
 }
 
-/* ── Horizontal sidebar (lock + drag) ──────────────── */
-
-.qa-pm-sidebar {
-  display: none;
+/* show on button hover */
+.qa-pm-btn:hover .qa-pm-btn-copy.visible {
+    opacity: 0.55;
 }
 
-.qa-pm-shell.horizontal .qa-pm-sidebar {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: space-between;
-  width: 16px;
-  min-width: 16px;
-  padding: 5px 0 5px;
-  border-right: 1px solid rgba(255,255,255,0.07);
-  box-sizing: border-box;
-  flex-shrink: 0;
+.qa-pm-btn-copy:hover {
+    opacity: 1 !important;
+    background: rgba(128, 128, 128, 0.22);
 }
 
-.qa-pm-shell.horizontal .qa-pm-sidebar .qa-pm-lock-btn {
-  width: 14px;
-  height: 12px;
-  flex-shrink: 0;
+.qa-pm-btn-copy.copied {
+    opacity: 1 !important;
+    color: #5DCAA5;
 }
 
-.qa-pm-shell.horizontal .qa-pm-sidebar .qa-pm-drag-handle {
-  font-size: 8px;
-  line-height: 1;
-  letter-spacing: 0;
-  opacity: 0.35;
-  text-align: center;
-  cursor: grab;
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0px;
-}
-.qa-pm-shell.horizontal .qa-pm-sidebar .qa-pm-drag-handle:active { cursor: grabbing; }
-.qa-pm-shell.horizontal .qa-pm-sidebar .qa-pm-drag-handle.locked { cursor: default; opacity: 0.1; }
+/* ── Context menu ───────────────────────────────────── */
 
-.qa-pm-lock-btn {
-  width: 16px;
-  height: 12px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: 0;
-  border-radius: 4px;
-  background: transparent;
-  color: #fff;
-  cursor: pointer;
-  line-height: 1;
-  opacity: 0.5;
-  padding: 0;
-  position: relative;
+.qa-pm-ctx-menu {
+    position: fixed;
+    z-index: 2147483647;
+    min-width: 160px;
+    padding: 4px 0;
+    border-radius: 10px;
+    background: var(--qa-pm-widget-bg, #1f1f21);
+    border: 1px solid var(--qa-pm-shell-border, rgba(255, 255, 255, 0.13));
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 11px;
+    user-select: none;
+    animation: qa-pm-ctx-in 0.12s ease;
 }
 
-.qa-pm-lock-btn:hover {
-  background: rgba(255,255,255,0.12);
-  opacity: 0.75;
+@keyframes qa-pm-ctx-in {
+    from { opacity: 0; transform: scale(0.94) translateY(-4px); }
+    to   { opacity: 1; transform: scale(1)    translateY(0);    }
 }
 
-.qa-pm-lock-btn.locked {
-  opacity: 0.5;
+.qa-pm-ctx-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 12px;
+    cursor: pointer;
+    transition: background 0.1s;
+    line-height: 1.3;
 }
 
-.qa-pm-lock-btn::before {
-  content: '';
-  width: 7px;
-  height: 5px;
-  border: 1.4px solid currentColor;
-  border-radius: 1px;
-  box-sizing: border-box;
-  position: absolute;
-  left: 4px;
-  bottom: 1px;
+.qa-pm-ctx-item:hover {
+    background: var(--qa-pm-ctx-menu-hover, rgba(255, 255, 255, 0.08));
 }
 
-.qa-pm-lock-btn::after {
-  content: '';
-  width: 5px;
-  height: 5px;
-  border: 1.4px solid currentColor;
-  border-bottom: 0;
-  border-radius: 5px 5px 0 0;
-  box-sizing: border-box;
-  position: absolute;
-  left: 5px;
-  top: 0;
+.qa-pm-ctx-item:active {
+    background: rgba(127, 119, 221, 0.18);
 }
 
-.qa-pm-lock-btn:not(.locked)::after {
-  left: 7px;
-  transform: rotate(24deg);
-  transform-origin: bottom left;
+.qa-pm-ctx-item.disabled {
+    opacity: 0.38;
+    cursor: default;
+    pointer-events: none;
 }
 
-.qa-pm-drag-handle {
-  text-align: center;
-  font-size: 11px;
-  opacity: 0.2;
-  line-height: 9px;
-  padding: 0;
-  cursor: grab;
-  letter-spacing: 2px;
-}
-.qa-pm-drag-handle:active { cursor: grabbing; }
-.qa-pm-drag-handle.locked {
-  cursor: default;
-  opacity: 0.12;
+.qa-pm-ctx-icon {
+    font-size: 12px;
+    line-height: 1;
+    flex-shrink: 0;
 }
 
-/* ── Favicon img in redirect buttons ──────────────── */
+.qa-pm-ctx-sep {
+    height: 1px;
+    background: var(--qa-pm-shell-border, rgba(255, 255, 255, 0.13));
+    margin: 3px 0;
+}
+
+/* Drag cursor — only when unlocked */
+#qa-pm-widget:not(.locked-pos) .qa-pm-shell {
+    cursor: grab;
+}
+#qa-pm-widget:not(.locked-pos) .qa-pm-shell:active {
+    cursor: grabbing;
+}
+/* Buttons always keep pointer regardless of drag state */
+#qa-pm-widget .qa-pm-btn,
+#qa-pm-widget .qa-pm-ctx-action,
+#qa-pm-widget .qa-pm-context-clear,
+#qa-pm-widget .qa-pm-tab-indicator {
+    cursor: pointer;
+}
+
+/* ── Collapsed button ──────────────────────────────── */
+
+.qa-pm-collapsed-btn {
+    position: fixed;
+    z-index: 2147483647;
+    width: 48px;
+    height: 48px;
+    border-radius: 16px;
+    background: var(--qa-pm-widget-bg, #1f1f21);
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transform-origin: center;
+    transition: transform 0.2s ease;
+    box-sizing: border-box;
+    padding: 1px 6px;
+}
+
+.qa-pm-collapsed-btn:hover {
+    transform: scale(1.08);
+}
+
+.qa-pm-collapsed-btn::after {
+    display: none;
+}
+
+.qa-pm-collapsed-btn img,
+.qa-pm-collapsed-btn svg {
+    width: 26px;
+    height: 26px;
+    display: block;
+    object-fit: contain;
+    image-rendering: crisp-edges;
+    animation: qa-pm-spin-pulse 60s infinite ease-in-out;
+}
+
+@keyframes qa-pm-spin-pulse {
+    0%   { transform: rotate(0deg); }
+    96%  { transform: rotate(0deg); }   /* still for ~57.6s */
+    100% { transform: rotate(360deg); } /* smooth spin over ~2.4s */
+}
+
+@keyframes qa-pm-collapse-in {
+    from {
+        opacity: 0;
+        transform: scale(0.7);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes qa-pm-collapse-out {
+    from {
+        opacity: 1;
+        transform: scale(1);
+    }
+    to {
+        opacity: 0;
+        transform: scale(0.7);
+    }
+}
+
+@keyframes qa-pm-expand-from-top {
+    from { opacity: 0; transform: translateY(-12px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes qa-pm-expand-from-bottom {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes qa-pm-expand-from-left {
+    from { opacity: 0; transform: translateX(-12px); }
+    to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes qa-pm-expand-from-right {
+    from { opacity: 0; transform: translateX(12px); }
+    to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes qa-pm-shrink-to-top {
+    from { opacity: 1; transform: translateY(0); }
+    to   { opacity: 0; transform: translateY(-12px); }
+}
+@keyframes qa-pm-shrink-to-bottom {
+    from { opacity: 1; transform: translateY(0); }
+    to   { opacity: 0; transform: translateY(12px); }
+}
+@keyframes qa-pm-shrink-to-left {
+    from { opacity: 1; transform: translateX(0); }
+    to   { opacity: 0; transform: translateX(-12px); }
+}
+@keyframes qa-pm-shrink-to-right {
+    from { opacity: 1; transform: translateX(0); }
+    to   { opacity: 0; transform: translateX(12px); }
+}
 
 .qa-pm-favicon {
-  width: 18px;
-  height: 18px;
-  object-fit: contain;
-  border-radius: 3px;
+    width: 15px;
+    height: 15px;
+    object-fit: contain;
+    border-radius: 2px;
 }
 
 /* ── Slide animation between tabs ─────────────────── */
 
-.qa-pm-slide-out-left  { animation: qa-pm-slide-out-l 0.18s ease forwards; }
-.qa-pm-slide-out-right { animation: qa-pm-slide-out-r 0.18s ease forwards; }
-.qa-pm-slide-in-left   { animation: qa-pm-slide-in-l  0.18s ease forwards; }
-.qa-pm-slide-in-right  { animation: qa-pm-slide-in-r  0.18s ease forwards; }
-
-@keyframes qa-pm-slide-out-l { to { opacity:0; transform: translateX(-12px); } }
-@keyframes qa-pm-slide-out-r { to { opacity:0; transform: translateX(12px);  } }
-@keyframes qa-pm-slide-in-l  { from { opacity:0; transform: translateX(12px);  } to { opacity:1; transform: none; } }
-@keyframes qa-pm-slide-in-r  { from { opacity:0; transform: translateX(-12px); } to { opacity:1; transform: none; } }
-
-/* ── Context action button ─────────────────────────────── */
-.qa-pm-ctx-action {
-  width: 100%;
-  min-height: 24px;
-  padding: 4px 5px;
-  font-size: 8px;
-  font-weight: 600;
-  text-align: center;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid rgba(255,255,255,0.2);
-  border-radius: 6px;
-  cursor: pointer;
-  background: rgba(255,255,255,0.08);
-  color: inherit;
-  transition: background 0.15s;
-  line-height: 1.3;
-  letter-spacing: 0.02em;
+.qa-pm-slide-out-left {
+    animation: qa-pm-slide-out-l 0.18s ease forwards;
 }
-.qa-pm-ctx-action:hover { background: rgba(255,255,255,0.18); }
+.qa-pm-slide-out-right {
+    animation: qa-pm-slide-out-r 0.18s ease forwards;
+}
+.qa-pm-slide-in-left {
+    animation: qa-pm-slide-in-l 0.18s ease forwards;
+}
+.qa-pm-slide-in-right {
+    animation: qa-pm-slide-in-r 0.18s ease forwards;
+}
+
+@keyframes qa-pm-slide-out-l {
+    to {
+        opacity: 0;
+        transform: translateX(-8px);
+    }
+}
+@keyframes qa-pm-slide-out-r {
+    to {
+        opacity: 0;
+        transform: translateX(8px);
+    }
+}
+@keyframes qa-pm-slide-in-l {
+    from {
+        opacity: 0;
+        transform: translateX(8px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+@keyframes qa-pm-slide-in-r {
+    from {
+        opacity: 0;
+        transform: translateX(-8px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* ── Context action button ─────────────────────────── */
+
+.qa-pm-ctx-action {
+    width: 100%;
+    min-height: 22px;
+    padding: 3px 4px;
+    font-size: 7px;
+    font-weight: 600;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 5px;
+    cursor: pointer;
+    background: rgba(255, 255, 255, 0.07);
+    color: inherit;
+    transition: background 0.15s;
+    line-height: 1.3;
+    letter-spacing: 0.02em;
+}
+.qa-pm-ctx-action:hover {
+    background: rgba(255, 255, 255, 0.15);
+}
 .qa-pm-ctx-action.no-context {
-  opacity: 0.4;
-  cursor: default;
-  pointer-events: none;
+    opacity: 0.35;
+    cursor: default;
+    pointer-events: none;
 }
 .qa-pm-ctx-action.get-context {
-  border-color: var(--qa-pm-ctx-btn-border, rgba(127,119,221,0.5));
-  background: var(--qa-pm-ctx-btn-bg, rgba(127,119,221,0.15));
-  color: var(--qa-pm-ctx-btn-text, #ffffff);
+    border-color: var(--qa-pm-ctx-btn-border, rgba(127, 119, 221, 0.5));
+    background: var(--qa-pm-ctx-btn-bg, rgba(127, 119, 221, 0.15));
+    color: var(--qa-pm-ctx-btn-text, #ffffff);
 }
-.qa-pm-ctx-action.get-context:hover { background: var(--qa-pm-ctx-btn-bg-hover, rgba(127,119,221,0.28)); }
+.qa-pm-ctx-action.get-context:hover {
+    background: var(--qa-pm-ctx-btn-bg-hover, rgba(127, 119, 221, 0.28));
+}
 
 .qa-pm-shell.horizontal .qa-pm-ctx-action {
-  width: auto;
-  min-height: 16px;
-  max-height: 16px;
-  padding: 1px 7px;
-  font-size: 7px;
-  line-height: 1;
-  flex: 0 0 auto;
-  white-space: nowrap;
+    width: auto;
+    min-height: 14px;
+    max-height: 14px;
+    padding: 1px 6px;
+    font-size: 7px;
+    line-height: 1;
+    flex: 0 0 auto;
+    white-space: nowrap;
 }
